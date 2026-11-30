@@ -1,3 +1,15 @@
+2026-11-30  Giuliano Pintori <pintori@link.it>
+
+	* [Date] Data di pagamento delle ricevute in ora Europe/Rome (#46): il
+	mapper delle risposte pagoPA usa l'OffsetDateTimeDeserializer di
+	govpay-common al posto della copia locale, rimossa. Le date senza fuso
+	sono in ora Europe/Rome con l'ora legale (prima +01:00 fisso: d'estate la
+	data di pagamento inviata a GovPay risultava un'ora avanti, anche con il
+	cambio di giorno); le date inesistenti (es. 30 febbraio) sono rifiutate
+	invece di essere spostate; i valori che non sono testo sono rifiutati
+	invece di diventare null. Nuovo test PagoPAPaymentDateTimeTest, dalla
+	risposta JSON di pagoPA all'XML della ricevuta.
+
 2026-11-29  Giuliano Pintori <pintori@link.it>
 
 	* [Dipendenze] govpay-bom 2.0.5 (rilascio stabile al posto di
