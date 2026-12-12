@@ -1,3 +1,11 @@
+2026-12-12  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] Correzione delle issue segnalate da SonarCloud: logger di
+	GovpayClient static final (java:S9438), commento di RtApiClientConfig
+	riformulato perche' veniva scambiato per codice commentato (java:S125),
+	soppressa java:S2187 su ClusterIdConfigTest, i cui test sono nelle classi
+	@Nested.
+
 2026-12-09  Giuliano Pintori <pintori@link.it>
 
 	* [Build] Correzione: le release usano il token automatico del workflow
