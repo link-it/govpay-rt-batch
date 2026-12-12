@@ -1,5 +1,17 @@
 # Release Notes
 
+## 2.0.2 — 2026-12-12
+
+Release di manutenzione per **GovPay 3.10**: correzione delle issue segnalate da SonarCloud. Nessuna modifica di comportamento.
+
+### Correzioni — Qualità del codice (SonarCloud)
+- `GovpayClient`: il logger è `static final` (java:S9438).
+- `RtApiClientConfig`: riformulato un commento che veniva scambiato per codice commentato (java:S125).
+- `ClusterIdConfigTest`: soppressa la segnalazione java:S2187, perché i test sono nelle classi `@Nested`.
+
+### Compatibilità
+- Nessun cambiamento: Java 21, `govpay-bom` 2.0.6 e `govpay-common` 2.0.5 come nella 2.0.1. Configurazione, database e immagine Docker invariati.
+
 ## 2.0.1 — 2026-12-07
 
 Release per **GovPay 3.10.0**: recupero puntuale delle ricevute richiesto dall'operatore, metadati Spring Batch persistiti su database, correzioni al recupero automatico, date delle ricevute in ora `Europe/Rome`, isolamento `READ_COMMITTED`, metriche di esecuzione, scansione dell'immagine Docker e allineamento a `govpay-bom` 2.0.6 / `govpay-common` 2.0.5.
