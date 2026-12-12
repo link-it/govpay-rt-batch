@@ -46,7 +46,7 @@ public class RtApiClientConfig {
     public JsonMapper createPagoPAObjectMapper() {
         // Register custom date serializers/deserializers in a dedicated module.
         // Serializer: fixed 3-digit milliseconds format for outgoing requests
-        // Deserializer (govpay-common): flexible format accepting variable milliseconds from pagoPA responses;
+        // Deserializer (govpay-common): flexible format accepting variable milliseconds from pagoPA responses,
         // dates without offset are interpreted in Europe/Rome (issue #46)
         // LocalDate deserializer: handles both date and datetime formats from pagoPA
         SimpleModule dateModule = new SimpleModule();
