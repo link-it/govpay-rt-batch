@@ -21,7 +21,7 @@ public class GovpayClient extends WebServiceGatewaySupport {
 
 	private static final String HEADER_ON_BEHALF_OF = "GOVPAY-ON-BEHALF-OF";
 
-	private Logger log = LoggerFactory.getLogger(GovpayClient.class);
+	private static final Logger log = LoggerFactory.getLogger(GovpayClient.class);
 	private final ObjectFactory objectFactory = new ObjectFactory();
 
 	/**

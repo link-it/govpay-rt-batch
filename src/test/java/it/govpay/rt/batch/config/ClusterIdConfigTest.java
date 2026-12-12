@@ -20,6 +20,7 @@ import it.govpay.rt.batch.gde.mapper.EventoRtMapper;
  * Verifica che il cluster-id del nodo sia lo stesso per il {@link JobExecutionHelper},
  * per gli eventi del GDE e per il tag {@code nodo} delle metriche (govpay-common#35, #36).
  */
+@SuppressWarnings("java:S2187") // i test sono nelle classi @Nested
 class ClusterIdConfigTest {
 
     @Nested
