@@ -9,6 +9,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import it.govpay.rt.batch.utils.OffsetDateTimeAdapter;
 
@@ -53,26 +56,12 @@ class OffsetDateTimeAdapterTest {
             assertEquals(ZoneOffset.UTC, result.getOffset());
         }
 
-        @Test
-        @DisplayName("should return null for null input")
-        void shouldReturnNullForNullInput() {
-            OffsetDateTime result = adapter.unmarshal(null);
-
-            assertNull(result);
-        }
-
-        @Test
-        @DisplayName("should return null for blank input")
-        void shouldReturnNullForBlankInput() {
-            OffsetDateTime result = adapter.unmarshal("   ");
-
-            assertNull(result);
-        }
-
-        @Test
-        @DisplayName("should return null for empty input")
-        void shouldReturnNullForEmptyInput() {
-            OffsetDateTime result = adapter.unmarshal("");
+        @ParameterizedTest
+        @NullAndEmptySource
+        @ValueSource(strings = "   ")
+        @DisplayName("should return null for null, empty or blank input")
+        void shouldReturnNullForBlankInput(String input) {
+            OffsetDateTime result = adapter.unmarshal(input);
 
             assertNull(result);
         }

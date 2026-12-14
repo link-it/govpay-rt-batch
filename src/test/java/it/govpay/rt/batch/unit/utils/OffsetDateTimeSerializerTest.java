@@ -1,9 +1,7 @@
 package it.govpay.rt.batch.unit.utils;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 
@@ -36,7 +34,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should serialize OffsetDateTime with default pattern")
-        void shouldSerializeWithDefaultPattern() throws IOException {
+        void shouldSerializeWithDefaultPattern() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer();
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 3, 15, 10, 30, 45, 123000000, ZoneOffset.ofHours(1));
 
@@ -47,7 +45,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should serialize null as null string")
-        void shouldSerializeNullAsNullString() throws IOException {
+        void shouldSerializeNullAsNullString() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer();
 
             serializer.serialize(null, jsonGenerator, serializerProvider);
@@ -57,7 +55,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should serialize UTC offset correctly")
-        void shouldSerializeUtcOffsetCorrectly() throws IOException {
+        void shouldSerializeUtcOffsetCorrectly() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer();
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 1, 1, 0, 0, 0, 0, ZoneOffset.UTC);
 
@@ -73,7 +71,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should serialize with custom pattern without timezone")
-        void shouldSerializeWithCustomPatternWithoutTimezone() throws IOException {
+        void shouldSerializeWithCustomPatternWithoutTimezone() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer(
                     Costanti.PATTERN_DATA_JSON_YYYY_MM_DD_T_HH_MM_SS_SSS);
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 6, 20, 14, 25, 30, 500000000, ZoneOffset.ofHours(2));
@@ -85,7 +83,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should serialize with full timestamp pattern including timezone")
-        void shouldSerializeWithFullTimestampPattern() throws IOException {
+        void shouldSerializeWithFullTimestampPattern() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer(
                     Costanti.PATTERN_TIMESTAMP_3_YYYY_MM_DD_T_HH_MM_SS_SSSXXX);
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 12, 31, 23, 59, 59, 999000000, ZoneOffset.ofHours(-5));
@@ -97,7 +95,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should handle zero milliseconds")
-        void shouldHandleZeroMilliseconds() throws IOException {
+        void shouldHandleZeroMilliseconds() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer(
                     Costanti.PATTERN_TIMESTAMP_3_YYYY_MM_DD_T_HH_MM_SS_SSSXXX);
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 5, 10, 12, 0, 0, 0, ZoneOffset.ofHours(1));
@@ -114,7 +112,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should handle negative offset")
-        void shouldHandleNegativeOffset() throws IOException {
+        void shouldHandleNegativeOffset() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer();
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 7, 4, 8, 0, 0, 0, ZoneOffset.ofHours(-8));
 
@@ -125,7 +123,7 @@ class OffsetDateTimeSerializerTest {
 
         @Test
         @DisplayName("should handle offset with minutes")
-        void shouldHandleOffsetWithMinutes() throws IOException {
+        void shouldHandleOffsetWithMinutes() {
             OffsetDateTimeSerializer serializer = new OffsetDateTimeSerializer();
             OffsetDateTime dateTime = OffsetDateTime.of(2024, 1, 1, 12, 0, 0, 0, ZoneOffset.ofHoursMinutes(5, 30));
 

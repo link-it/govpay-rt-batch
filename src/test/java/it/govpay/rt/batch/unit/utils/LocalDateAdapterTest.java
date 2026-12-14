@@ -8,6 +8,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import it.govpay.rt.batch.utils.LocalDateAdapter;
 
@@ -49,26 +52,12 @@ class LocalDateAdapterTest {
             assertEquals(29, result.getDayOfMonth());
         }
 
-        @Test
-        @DisplayName("should return null for null input")
-        void shouldReturnNullForNullInput() {
-            LocalDate result = adapter.unmarshal(null);
-
-            assertNull(result);
-        }
-
-        @Test
-        @DisplayName("should return null for blank input")
-        void shouldReturnNullForBlankInput() {
-            LocalDate result = adapter.unmarshal("   ");
-
-            assertNull(result);
-        }
-
-        @Test
-        @DisplayName("should return null for empty input")
-        void shouldReturnNullForEmptyInput() {
-            LocalDate result = adapter.unmarshal("");
+        @ParameterizedTest
+        @NullAndEmptySource
+        @ValueSource(strings = "   ")
+        @DisplayName("should return null for null, empty or blank input")
+        void shouldReturnNullForBlankInput(String input) {
+            LocalDate result = adapter.unmarshal(input);
 
             assertNull(result);
         }

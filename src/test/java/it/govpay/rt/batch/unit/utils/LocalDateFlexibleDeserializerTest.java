@@ -3,7 +3,6 @@ package it.govpay.rt.batch.unit.utils;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
@@ -12,6 +11,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -44,7 +46,7 @@ class LocalDateFlexibleDeserializerTest {
 
         @Test
         @DisplayName("should deserialize standard date format")
-        void shouldDeserializeStandardDateFormat() throws IOException {
+        void shouldDeserializeStandardDateFormat() {
             when(jsonParser.currentToken()).thenReturn(JsonToken.VALUE_STRING);
             when(jsonParser.getString()).thenReturn("2024-03-15");
 
@@ -173,26 +175,12 @@ class LocalDateFlexibleDeserializerTest {
     @DisplayName("parseLocalDate edge cases")
     class EdgeCasesTest {
 
-        @Test
-        @DisplayName("should return null for null input")
-        void shouldReturnNullForNullInput() {
-            LocalDate result = deserializer.parseLocalDate(null);
-
-            assertNull(result);
-        }
-
-        @Test
-        @DisplayName("should return null for empty string")
-        void shouldReturnNullForEmptyString() {
-            LocalDate result = deserializer.parseLocalDate("");
-
-            assertNull(result);
-        }
-
-        @Test
-        @DisplayName("should return null for whitespace string")
-        void shouldReturnNullForWhitespaceString() {
-            LocalDate result = deserializer.parseLocalDate("   ");
+        @ParameterizedTest
+        @NullAndEmptySource
+        @ValueSource(strings = "   ")
+        @DisplayName("should return null for null, empty or whitespace input")
+        void shouldReturnNullForBlankInput(String input) {
+            LocalDate result = deserializer.parseLocalDate(input);
 
             assertNull(result);
         }

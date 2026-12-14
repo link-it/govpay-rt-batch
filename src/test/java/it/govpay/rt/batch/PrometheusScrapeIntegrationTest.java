@@ -97,8 +97,9 @@ class PrometheusScrapeIntegrationTest {
         assertThat(execution).isNotNull();
 
         String scrape = get("/actuator/prometheus").body();
-        assertThat(scrape).contains("spring_batch_job_seconds_count");
-        assertThat(scrape).contains("spring_batch_job_name=\"rtRetrieveJob\"");
+        assertThat(scrape)
+                .contains("spring_batch_job_seconds_count")
+                .contains("spring_batch_job_name=\"rtRetrieveJob\"");
     }
 
     @Test

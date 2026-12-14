@@ -105,7 +105,7 @@ class BatchControllerTest {
                 .thenReturn(null);
 
         JobExecution mockExecution = createJobExecution(CLUSTER_ID, BatchStatus.COMPLETED);
-        when(jobExecutionHelper.runJob(eq(rtRetrieveJob), eq(Costanti.RT_RETRIEVE_JOB_NAME), eq(TriggerType.MANUAL)))
+        when(jobExecutionHelper.runJob(rtRetrieveJob, Costanti.RT_RETRIEVE_JOB_NAME, TriggerType.MANUAL))
                 .thenReturn(mockExecution);
 
         ResponseEntity<Object> response = batchController.eseguiJobEndpoint(false);
@@ -115,7 +115,7 @@ class BatchControllerTest {
 
         Awaitility.await()
                 .atMost(2, TimeUnit.SECONDS)
-                .untilAsserted(() -> verify(jobExecutionHelper).runJob(eq(rtRetrieveJob), eq(Costanti.RT_RETRIEVE_JOB_NAME), eq(TriggerType.MANUAL)));
+                .untilAsserted(() -> verify(jobExecutionHelper).runJob(rtRetrieveJob, Costanti.RT_RETRIEVE_JOB_NAME, TriggerType.MANUAL));
     }
 
     // ============ Test job gia' in esecuzione (HTTP 409 Conflict) ============
@@ -152,7 +152,7 @@ class BatchControllerTest {
                 .thenReturn(true);
 
         JobExecution mockExecution = createJobExecution(CLUSTER_ID, BatchStatus.COMPLETED);
-        when(jobExecutionHelper.runJob(eq(rtRetrieveJob), eq(Costanti.RT_RETRIEVE_JOB_NAME), eq(TriggerType.MANUAL)))
+        when(jobExecutionHelper.runJob(rtRetrieveJob, Costanti.RT_RETRIEVE_JOB_NAME, TriggerType.MANUAL))
                 .thenReturn(mockExecution);
 
         ResponseEntity<Object> response = batchController.eseguiJobEndpoint(false);
@@ -190,7 +190,7 @@ class BatchControllerTest {
                 .thenReturn(true);
 
         JobExecution mockExecution = createJobExecution(CLUSTER_ID, BatchStatus.COMPLETED);
-        when(jobExecutionHelper.runJob(eq(rtRetrieveJob), eq(Costanti.RT_RETRIEVE_JOB_NAME), eq(TriggerType.MANUAL)))
+        when(jobExecutionHelper.runJob(rtRetrieveJob, Costanti.RT_RETRIEVE_JOB_NAME, TriggerType.MANUAL))
                 .thenReturn(mockExecution);
 
         ResponseEntity<Object> response = batchController.eseguiJobEndpoint(true);

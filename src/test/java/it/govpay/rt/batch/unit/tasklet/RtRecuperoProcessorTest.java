@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -117,7 +118,7 @@ class RtRecuperoProcessorTest {
             RtRecuperoBatch result = processor.process(context);
 
             assertEquals(Costanti.ESITO_RECUPERO_MBT_ALLEGATO_MANCANTE, result.getEsito());
-            verify(govpayService, org.mockito.Mockito.never()).sendReceipt(any(), any());
+            verify(govpayService, never()).sendReceipt(any(), any());
         }
 
         @Test
@@ -130,7 +131,7 @@ class RtRecuperoProcessorTest {
             RtRecuperoBatch result = processor.process(context);
 
             assertEquals(Costanti.ESITO_RECUPERO_ERRORE, result.getEsito());
-            verify(govpayService, org.mockito.Mockito.never()).sendReceipt(any(), any());
+            verify(govpayService, never()).sendReceipt(any(), any());
             // Non ritentata (esclusa esplicitamente dalla retry policy): un solo tentativo.
             verify(rtApiService, times(1)).retrieveReceipt(eq(context), any());
             verify(gdeService).saveGetReceiptConfigurazioneMancante(eq(context), any(), any(), eq(configMancante.getMessage()));
