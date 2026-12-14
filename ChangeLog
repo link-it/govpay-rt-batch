@@ -1,5 +1,8 @@
 2026-12-14  Giuliano Pintori <pintori@link.it>
 
+	* [Release] Avanzata la versione del progetto da 2.0.3-SNAPSHOT a 2.0.3
+	(pom.xml, ChangeLog, RELEASE_NOTES.md).
+
 	* [Sonar] Test: corrette le 27 segnalazioni minori del SonarQube locale.
 	Test null, vuoto e blank degli adapter e del LocalDateFlexibleDeserializer
 	uniti in test parametrizzati (java:S5976), tolti gli eq(...) superflui
