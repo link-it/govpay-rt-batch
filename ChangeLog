@@ -1,3 +1,16 @@
+2026-12-14  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] Test: corrette le 27 segnalazioni minori del SonarQube locale.
+	Test null, vuoto e blank degli adapter e del LocalDateFlexibleDeserializer
+	uniti in test parametrizzati (java:S5976), tolti gli eq(...) superflui
+	(java:S6068), le dichiarazioni throws IOException inutili (java:S1130) e
+	un import inutilizzato (java:S1128); static import di never, asserzioni
+	in un'unica catena e method reference al posto di una lambda.
+
+	* [Sonar] Escluso .github dall'analisi Sonar (sonar.exclusions nel pom):
+	gli script della pipeline non fanno parte del prodotto, come in
+	govpay-fdr-batch.
+
 2026-12-13  Giuliano Pintori <pintori@link.it>
 
 	* [Build] Job build: anche le versioni del plugin OWASP e del progetto si

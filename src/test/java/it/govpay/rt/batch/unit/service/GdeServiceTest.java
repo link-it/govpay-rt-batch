@@ -115,7 +115,7 @@ class GdeServiceTest {
 
             gdeService.sendEventAsync(evento);
 
-            verify(gdeRestTemplate).postForEntity(eq(GDE_ENDPOINT), eq(evento), eq(Void.class));
+            verify(gdeRestTemplate).postForEntity(GDE_ENDPOINT, evento, Void.class);
         }
 
         @Test
@@ -164,7 +164,7 @@ class GdeServiceTest {
             verify(eventoRtMapper).createEventoOk(eq(rtInfo), anyString(), anyString(), eq(dataStart), eq(dataEnd));
             verify(eventoRtMapper).setParametriRichiesta(eq(mockEvento), contains(TAX_CODE), eq("GET"), anyList());
             verify(eventoRtMapper).setParametriRisposta(eq(mockEvento), eq(dataEnd), eq(response), isNull());
-            verify(gdeRestTemplate).postForEntity(eq(GDE_ENDPOINT), eq(mockEvento), eq(Void.class));
+            verify(gdeRestTemplate).postForEntity(GDE_ENDPOINT, mockEvento, Void.class);
         }
 
         @Test
@@ -243,7 +243,7 @@ class GdeServiceTest {
 
             verify(eventoRtMapper).createEventoKo(eq(rtInfo), anyString(), anyString(),
                     eq(dataStart), eq(dataEnd), isNull(), eq(exception));
-            verify(gdeRestTemplate).postForEntity(eq(GDE_ENDPOINT), eq(mockEvento), eq(Void.class));
+            verify(gdeRestTemplate).postForEntity(GDE_ENDPOINT, mockEvento, Void.class);
         }
     }
 
@@ -270,7 +270,7 @@ class GdeServiceTest {
             verify(eventoRtMapper).createEventoOk(eq(rtInfo), anyString(), anyString(), eq(dataStart), eq(dataEnd));
             verify(eventoRtMapper).setParametriRichiesta(eq(mockEvento), eq(GOVPAY_URL), eq("POST"), anyList());
             verify(eventoRtMapper).setParametriRispostaSoap(eq(mockEvento), eq(dataEnd), eq(response), anyList());
-            verify(gdeRestTemplate).postForEntity(eq(GDE_ENDPOINT), eq(mockEvento), eq(Void.class));
+            verify(gdeRestTemplate).postForEntity(GDE_ENDPOINT, mockEvento, Void.class);
         }
     }
 
@@ -308,7 +308,7 @@ class GdeServiceTest {
             gdeService.saveGetReceiptOk(rtInfo, response, dataStart, dataEnd, PAGOPA_BASE_URL);
 
             verify(parametriRisposta).setPayload(any());
-            verify(gdeRestTemplate).postForEntity(eq(GDE_ENDPOINT), eq(mockEvento), eq(Void.class));
+            verify(gdeRestTemplate).postForEntity(GDE_ENDPOINT, mockEvento, Void.class);
         }
     }
 
@@ -398,7 +398,7 @@ class GdeServiceTest {
                     eq(dataStart), eq(dataEnd), eq(exception));
             verify(eventoRtMapper).setParametriRichiesta(eq(mockEvento), eq(GOVPAY_URL), eq("POST"), anyList());
             verify(eventoRtMapper).setParametriRispostaSoapKo(eq(mockEvento), eq(dataEnd), eq(exception), anyList());
-            verify(gdeRestTemplate).postForEntity(eq(GDE_ENDPOINT), eq(mockEvento), eq(Void.class));
+            verify(gdeRestTemplate).postForEntity(GDE_ENDPOINT, mockEvento, Void.class);
         }
     }
 }
