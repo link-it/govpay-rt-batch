@@ -14,7 +14,7 @@
 
     <groupId>it.govpay</groupId>
     <artifactId>govpay-rt-batch</artifactId>
-    <version>2.0.2</version>
+    <version>2.0.3</version>
     <packaging>${packaging.type}</packaging>
 
     <name>GovPay RT Batch</name>
@@ -32,6 +32,8 @@
 
         <!-- SonarCloud -->
         <sonar.coverage.exclusions>**/test/**,**/*Test*.java</sonar.coverage.exclusions>
+        <!-- Script della pipeline (analisi delle licenze): non fanno parte del prodotto -->
+        <sonar.exclusions>.github/**</sonar.exclusions>
 
         <!-- govpay-common -->
         <govpay-common.version>2.0.5</govpay-common.version>

@@ -232,7 +232,7 @@ class RtRetrieveReaderTest {
             when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
                     .thenReturn(results);
 
-            assertThrows(IllegalArgumentException.class, () -> reader.initToBeRetrieve());
+            assertThrows(IllegalArgumentException.class, reader::initToBeRetrieve);
         }
     }
 }
