@@ -42,7 +42,7 @@ class PendenzaResolverTest {
     @DisplayName("should ritornare idPendenza e idA2A della RPT individuata dalla tripla")
     void shouldReturnRiferimentoPendenza() {
         when(rptRepository.findRiferimentoPendenza(COD_DOMINIO, IUV, IUR))
-                .thenReturn(List.<Object[]>of(new Object[]{ID_PENDENZA, ID_A2A}));
+                .thenReturn(List.of(new RiferimentoPendenza(ID_PENDENZA, ID_A2A)));
 
         Optional<RiferimentoPendenza> esito = resolver.resolve(COD_DOMINIO, IUV, IUR);
 
@@ -55,7 +55,7 @@ class PendenzaResolverTest {
     @DisplayName("should cercare per tripla completa: iur e' il ccp della RPT")
     void shouldQueryByFullTriple() {
         when(rptRepository.findRiferimentoPendenza(COD_DOMINIO, IUV, IUR))
-                .thenReturn(List.<Object[]>of(new Object[]{ID_PENDENZA, ID_A2A}));
+                .thenReturn(List.of(new RiferimentoPendenza(ID_PENDENZA, ID_A2A)));
 
         resolver.resolve(COD_DOMINIO, IUV, IUR);
 

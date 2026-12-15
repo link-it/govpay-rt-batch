@@ -3,6 +3,7 @@ package it.govpay.rt.batch.unit.mapper;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.Collections;
@@ -128,7 +129,7 @@ class EventoRtMapperTest {
         @DisplayName("should valorizzare idPendenza e idA2A anche sugli eventi di errore REST")
         void shouldPopulatePendenzaOnKoEvent() {
             HttpClientErrorException exception = HttpClientErrorException.create(
-                    HttpStatus.NOT_FOUND, "Not Found", HttpHeaders.EMPTY, "error".getBytes(), null);
+                    HttpStatus.NOT_FOUND, "Not Found", HttpHeaders.EMPTY, "error".getBytes(StandardCharsets.UTF_8), null);
 
             NuovoEvento evento = mapper.createEventoKo(rtInfo, TIPO_EVENTO, TRANSACTION_ID,
                     dataStart, dataEnd, null, exception);
@@ -197,7 +198,7 @@ class EventoRtMapperTest {
         @DisplayName("should set KO esito for 4xx client errors")
         void shouldSetKoEsitoFor4xxErrors() {
             HttpClientErrorException exception = HttpClientErrorException.create(
-                    HttpStatus.BAD_REQUEST, "Bad Request", HttpHeaders.EMPTY, "error".getBytes(), null);
+                    HttpStatus.BAD_REQUEST, "Bad Request", HttpHeaders.EMPTY, "error".getBytes(StandardCharsets.UTF_8), null);
 
             NuovoEvento evento = mapper.createEventoKo(rtInfo, TIPO_EVENTO, TRANSACTION_ID,
                     dataStart, dataEnd, null, exception);
@@ -210,7 +211,7 @@ class EventoRtMapperTest {
         @DisplayName("should set FAIL esito for 5xx server errors")
         void shouldSetFailEsitoFor5xxErrors() {
             HttpServerErrorException exception = HttpServerErrorException.create(
-                    HttpStatus.INTERNAL_SERVER_ERROR, "Internal Server Error", HttpHeaders.EMPTY, "error".getBytes(), null);
+                    HttpStatus.INTERNAL_SERVER_ERROR, "Internal Server Error", HttpHeaders.EMPTY, "error".getBytes(StandardCharsets.UTF_8), null);
 
             NuovoEvento evento = mapper.createEventoKo(rtInfo, TIPO_EVENTO, TRANSACTION_ID,
                     dataStart, dataEnd, null, exception);

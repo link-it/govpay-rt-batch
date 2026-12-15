@@ -14,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 import it.govpay.common.entity.ApplicazioneEntity;
 import it.govpay.common.entity.DominioEntity;
+import it.govpay.rt.batch.dto.RendicontazioneDaRecuperare;
 import it.govpay.rt.batch.entity.Fr;
 import it.govpay.rt.batch.entity.Rendicontazione;
 import it.govpay.rt.batch.entity.SingoloVersamento;
@@ -58,16 +59,16 @@ class RendicontazioniRepositoryTest {
         entityManager.clear();
 
         // When: query for rendicontazioni without pagamento
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: the record is found
         assertEquals(1, results.size());
-        Object[] row = results.get(0);
-        assertEquals(TAX_CODE, row[1]); // codDominio
-        assertEquals(IUV, row[2]);      // iuv
-        assertEquals(IUR, row[3]);      // iur
-        assertEquals(COD_VERSAMENTO_ENTE, row[4]); // idPendenza
-        assertEquals(COD_APPLICAZIONE, row[5]);    // idA2A
+        RendicontazioneDaRecuperare row = results.getFirst();
+        assertEquals(TAX_CODE, row.codDominio());
+        assertEquals(IUV, row.iuv());
+        assertEquals(IUR, row.iur());
+        assertEquals(COD_VERSAMENTO_ENTE, row.idPendenza());
+        assertEquals(COD_APPLICAZIONE, row.idA2A());
     }
 
     @Test
@@ -75,7 +76,7 @@ class RendicontazioniRepositoryTest {
     void shouldFindRendicontazioneWithoutVersamento() {
         // Given: un singolo versamento orfano, senza pendenza associata
         DominioEntity dominio = DominioEntity.builder().codDominio(TAX_CODE)
-                .abilitato(true).ragioneSociale("Test").auxDigit(0).intermediato(true).scaricaFr(false).build();
+                .abilitato(Boolean.TRUE).ragioneSociale("Test").auxDigit(0).intermediato(Boolean.TRUE).scaricaFr(Boolean.FALSE).build();
         entityManager.persist(dominio);
 
         Fr fr = Fr.builder().dominio(dominio).build();
@@ -91,30 +92,30 @@ class RendicontazioniRepositoryTest {
                 .iur(IUR)
                 .data(LocalDateTime.now())
                 .idPagamento(null)
-                .eseguiRecuperoRt(true)
+                .eseguiRecuperoRt(Boolean.TRUE)
                 .build();
         entityManager.persist(rnd);
         entityManager.flush();
         entityManager.clear();
 
         // When
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: la riga resta candidata, con le sole colonne della pendenza nulle
         assertEquals(1, results.size());
-        Object[] row = results.get(0);
-        assertEquals(IUV, row[2]);
-        assertNull(row[4]);
-        assertNull(row[5]);
+        RendicontazioneDaRecuperare row = results.getFirst();
+        assertEquals(IUV, row.iuv());
+        assertNull(row.idPendenza());
+        assertNull(row.idA2A());
     }
 
     private Versamento creaVersamento(String codVersamentoEnte) {
         if (applicazione == null) {
             applicazione = ApplicazioneEntity.builder()
                     .codApplicazione(COD_APPLICAZIONE)
-                    .autoIuv(false)
+                    .autoIuv(Boolean.FALSE)
                     .firmaRicevuta("0")
-                    .trusted(false)
+                    .trusted(Boolean.FALSE)
                     .idUtenza(1L)
                     .build();
             entityManager.persist(applicazione);
@@ -137,7 +138,7 @@ class RendicontazioniRepositoryTest {
         entityManager.clear();
 
         // When: query for rendicontazioni without pagamento
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: no records found
         assertTrue(results.isEmpty());
@@ -148,7 +149,7 @@ class RendicontazioniRepositoryTest {
     void shouldNotFindRendicontazioneWithoutSingoloVersamento() {
         // Given: a rendicontazione WITHOUT singoloVersamento
         DominioEntity dominio = DominioEntity.builder().codDominio(TAX_CODE)
-                .abilitato(true).ragioneSociale("Test").auxDigit(0).intermediato(true).scaricaFr(false).build();
+                .abilitato(Boolean.TRUE).ragioneSociale("Test").auxDigit(0).intermediato(Boolean.TRUE).scaricaFr(Boolean.FALSE).build();
         entityManager.persist(dominio);
 
         Fr fr = Fr.builder().dominio(dominio).build();
@@ -161,14 +162,14 @@ class RendicontazioniRepositoryTest {
                 .iur(IUR)
                 .data(LocalDateTime.now())
                 .idPagamento(null)
-                .eseguiRecuperoRt(true)
+                .eseguiRecuperoRt(Boolean.TRUE)
                 .build();
         entityManager.persist(rnd);
         entityManager.flush();
         entityManager.clear();
 
         // When: query for rendicontazioni without pagamento
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: no records found (singoloVersamento is required)
         assertTrue(results.isEmpty());
@@ -179,7 +180,7 @@ class RendicontazioniRepositoryTest {
     void shouldNotFindRendicontazioneOlderThanDataLimite() {
         // Given: a rendicontazione older than data limite
         DominioEntity dominio = DominioEntity.builder().codDominio(TAX_CODE)
-                .abilitato(true).ragioneSociale("Test").auxDigit(0).intermediato(true).scaricaFr(false).build();
+                .abilitato(Boolean.TRUE).ragioneSociale("Test").auxDigit(0).intermediato(Boolean.TRUE).scaricaFr(Boolean.FALSE).build();
         entityManager.persist(dominio);
 
         Fr fr = Fr.builder().dominio(dominio).build();
@@ -195,14 +196,14 @@ class RendicontazioniRepositoryTest {
                 .iur(IUR)
                 .data(LocalDateTime.now().minusDays(100))  // Older than 90 days
                 .idPagamento(null)
-                .eseguiRecuperoRt(true)
+                .eseguiRecuperoRt(Boolean.TRUE)
                 .build();
         entityManager.persist(rnd);
         entityManager.flush();
         entityManager.clear();
 
         // When: query with data limite of 90 days ago
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: no records found (too old)
         assertTrue(results.isEmpty());
@@ -227,7 +228,7 @@ class RendicontazioniRepositoryTest {
     void shouldNotCountRowWithEseguiRecuperoRtFalse() {
         // Given: a rendicontazione older than the window but already disabled
         DominioEntity dominio = DominioEntity.builder().codDominio(TAX_CODE)
-                .abilitato(true).ragioneSociale("Test").auxDigit(0).intermediato(true).scaricaFr(false).build();
+                .abilitato(Boolean.TRUE).ragioneSociale("Test").auxDigit(0).intermediato(Boolean.TRUE).scaricaFr(Boolean.FALSE).build();
         entityManager.persist(dominio);
 
         Fr fr = Fr.builder().dominio(dominio).build();
@@ -243,7 +244,7 @@ class RendicontazioniRepositoryTest {
                 .iur(IUR)
                 .data(LocalDateTime.now().minusDays(100))
                 .idPagamento(null)
-                .eseguiRecuperoRt(false)
+                .eseguiRecuperoRt(Boolean.FALSE)
                 .build();
         entityManager.persist(rnd);
         entityManager.flush();
@@ -263,13 +264,13 @@ class RendicontazioniRepositoryTest {
         entityManager.clear();
 
         // When: query for all rendicontazioni
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: results are ordered by id (ascending)
         assertEquals(3, results.size());
         Long prevId = 0L;
-        for (Object[] row : results) {
-            Long currentId = (Long) row[0];
+        for (RendicontazioneDaRecuperare row : results) {
+            Long currentId = row.id();
             assertTrue(currentId > prevId, "Results should be ordered by id ascending");
             prevId = currentId;
         }
@@ -280,7 +281,7 @@ class RendicontazioniRepositoryTest {
     void shouldNotFindRendicontazioneWithEseguiRecuperoRtFalse() {
         // Given: a rendicontazione with eseguiRecuperoRt = false
         DominioEntity dominio = DominioEntity.builder().codDominio(TAX_CODE)
-                .abilitato(true).ragioneSociale("Test").auxDigit(0).intermediato(true).scaricaFr(false).build();
+                .abilitato(Boolean.TRUE).ragioneSociale("Test").auxDigit(0).intermediato(Boolean.TRUE).scaricaFr(Boolean.FALSE).build();
         entityManager.persist(dominio);
 
         Fr fr = Fr.builder().dominio(dominio).build();
@@ -296,14 +297,14 @@ class RendicontazioniRepositoryTest {
                 .iur(IUR)
                 .data(LocalDateTime.now())
                 .idPagamento(null)
-                .eseguiRecuperoRt(false)
+                .eseguiRecuperoRt(Boolean.FALSE)
                 .build();
         entityManager.persist(rnd);
         entityManager.flush();
         entityManager.clear();
 
         // When: query for rendicontazioni without pagamento
-        List<Object[]> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
+        List<RendicontazioneDaRecuperare> results = rendicontazioniRepository.findRendicontazioneWithNoPagamento(DATA_LIMITE);
 
         // Then: no records found (eseguiRecuperoRt is false)
         assertTrue(results.isEmpty());
@@ -333,7 +334,7 @@ class RendicontazioniRepositoryTest {
 
     private Rendicontazione createTestData(String taxCode, String iuv, String iur, Long idPagamento) {
         DominioEntity dominio = DominioEntity.builder().codDominio(taxCode)
-                .abilitato(true).ragioneSociale("Test").auxDigit(0).intermediato(true).scaricaFr(false).build();
+                .abilitato(Boolean.TRUE).ragioneSociale("Test").auxDigit(0).intermediato(Boolean.TRUE).scaricaFr(Boolean.FALSE).build();
         entityManager.persist(dominio);
 
         Fr fr = Fr.builder().dominio(dominio).build();
@@ -349,7 +350,7 @@ class RendicontazioniRepositoryTest {
                 .iur(iur)
                 .data(LocalDateTime.now())
                 .idPagamento(idPagamento)
-                .eseguiRecuperoRt(true)
+                .eseguiRecuperoRt(Boolean.TRUE)
                 .build();
         entityManager.persist(rnd);
 

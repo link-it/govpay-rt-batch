@@ -9,15 +9,16 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import it.govpay.rt.batch.dto.RendicontazioneDaRecuperare;
 import it.govpay.rt.batch.entity.Rendicontazione;
 
 @Repository
 public interface RendicontazioniRepository extends JpaRepository<Rendicontazione, Long> {
 
     /**
-     * Candidate alla scansione schedulata. Le colonne 5 e 6
-     * ({@code cod_versamento_ente}, {@code cod_applicazione}) alimentano
-     * {@code idPendenza}/{@code idA2A} degli eventi GDE.
+     * Candidate alla scansione schedulata. {@code idPendenza} e {@code idA2A}
+     * ({@code cod_versamento_ente}, {@code cod_applicazione}) alimentano i
+     * campi omonimi degli eventi GDE.
      *
      * <p>I due join aggiunti sono LEFT di proposito, benche' entrambe le FK
      * siano NOT NULL a schema: l'insieme delle righe candidate deve restare
@@ -25,7 +26,8 @@ public interface RendicontazioniRepository extends JpaRepository<Rendicontazione
      * non verrebbe piu' recuperata. Una pendenza non risolvibile costa un
      * {@code idPendenza} nullo nell'evento, non un recupero mancato.
      */
-    @Query("SELECT r.id, d.codDominio, r.iuv, r.iur, v.codVersamentoEnte, a.codApplicazione " +
+    @Query("SELECT new it.govpay.rt.batch.dto.RendicontazioneDaRecuperare(" +
+                   "r.id, d.codDominio, r.iuv, r.iur, v.codVersamentoEnte, a.codApplicazione) " +
             "FROM Rendicontazione r " +
                  "JOIN r.singoloVersamento sv " +
                  "LEFT JOIN sv.versamento v " +
@@ -37,7 +39,7 @@ public interface RendicontazioniRepository extends JpaRepository<Rendicontazione
                   "r.eseguiRecuperoRt = true AND " +
                   "r.data > :dataLimite " +
             "ORDER BY r.id ASC")
-    List<Object[]> findRendicontazioneWithNoPagamento(@Param("dataLimite") LocalDateTime dataLimite);
+    List<RendicontazioneDaRecuperare> findRendicontazioneWithNoPagamento(@Param("dataLimite") LocalDateTime dataLimite);
 
     /**
      * Conta le righe candidate ({@code esegui_recupero_rt = true}, con

@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import it.govpay.rt.batch.dto.RiferimentoPendenza;
 import it.govpay.rt.batch.entity.Rpt;
 
 @Repository
@@ -14,7 +15,8 @@ public interface RptRepository extends JpaRepository<Rpt, Long> {
 
     /**
      * Riferimento della pendenza associata alla tripla di un recupero puntuale:
-     * {@code [cod_versamento_ente, cod_applicazione]}.
+     * {@code cod_versamento_ente} e {@code cod_applicazione}, come
+     * {@link RiferimentoPendenza}.
      *
      * <p>Il filtro e' sulla tripla completa, con {@code rt_recuperi.iur} come
      * {@code ccp} della RPT: e' esattamente la chiave di
@@ -28,12 +30,12 @@ public interface RptRepository extends JpaRepository<Rpt, Long> {
      * {@code IncorrectResultSizeDataAccessException}, facendo fallire
      * l'elaborazione della riga per un dato accessorio dell'evento.
      */
-    @Query("SELECT v.codVersamentoEnte, a.codApplicazione " +
+    @Query("SELECT new it.govpay.rt.batch.dto.RiferimentoPendenza(v.codVersamentoEnte, a.codApplicazione) " +
             "FROM Rpt rpt " +
                  "JOIN rpt.versamento v " +
                  "JOIN v.applicazione a " +
             "WHERE rpt.codDominio = :codDominio AND rpt.iuv = :iuv AND rpt.ccp = :iur")
-    List<Object[]> findRiferimentoPendenza(@Param("codDominio") String codDominio,
-                                           @Param("iuv") String iuv,
-                                           @Param("iur") String iur);
+    List<RiferimentoPendenza> findRiferimentoPendenza(@Param("codDominio") String codDominio,
+                                                      @Param("iuv") String iuv,
+                                                      @Param("iur") String iur);
 }
