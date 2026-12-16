@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-import java.math.BigInteger;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -19,6 +18,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import it.govpay.rt.batch.dto.RendicontazioneDaRecuperare;
 import it.govpay.rt.batch.dto.RtRetrieveContext;
 import it.govpay.rt.batch.repository.RendicontazioniRepository;
 import it.govpay.rt.batch.tasklet.RtRetrieveReader;
@@ -90,9 +90,9 @@ class RtRetrieveReaderTest {
         void shouldPopulateListWithResultsUsingLongIds() {
             RtRetrieveReader reader = new RtRetrieveReader(rndRepository, CLOCK, FINESTRA_TEMPORALE);
 
-            List<Object[]> results = new ArrayList<>();
-            results.add(new Object[]{1L, TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A});
-            results.add(new Object[]{2L, TAX_CODE_2, IUV_2, IUR_2, ID_PENDENZA_2, ID_A2A});
+            List<RendicontazioneDaRecuperare> results = new ArrayList<>();
+            results.add(new RendicontazioneDaRecuperare(1L, TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A));
+            results.add(new RendicontazioneDaRecuperare(2L, TAX_CODE_2, IUV_2, IUR_2, ID_PENDENZA_2, ID_A2A));
             when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
                     .thenReturn(results);
 
@@ -110,23 +110,6 @@ class RtRetrieveReaderTest {
             assertNotNull(second);
             assertEquals(2L, second.getRtId());
         }
-
-        @Test
-        @DisplayName("should handle BigInteger ids from repository")
-        void shouldHandleBigIntegerIdsFromRepository() {
-            RtRetrieveReader reader = new RtRetrieveReader(rndRepository, CLOCK, FINESTRA_TEMPORALE);
-
-            List<Object[]> results = new ArrayList<>();
-            results.add(new Object[]{BigInteger.valueOf(999L), TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A});
-            when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
-                    .thenReturn(results);
-
-            reader.initToBeRetrieve();
-
-            RtRetrieveContext result = reader.read();
-            assertNotNull(result);
-            assertEquals(999L, result.getRtId());
-        }
     }
 
     @Nested
@@ -138,8 +121,8 @@ class RtRetrieveReaderTest {
         void shouldMapIdPendenzaAndIdA2A() {
             RtRetrieveReader reader = new RtRetrieveReader(rndRepository, CLOCK, FINESTRA_TEMPORALE);
 
-            List<Object[]> results = new ArrayList<>();
-            results.add(new Object[]{1L, TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A});
+            List<RendicontazioneDaRecuperare> results = new ArrayList<>();
+            results.add(new RendicontazioneDaRecuperare(1L, TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A));
             when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
                     .thenReturn(results);
 
@@ -156,8 +139,8 @@ class RtRetrieveReaderTest {
         void shouldKeepNullsWhenPendenzaNotResolvable() {
             RtRetrieveReader reader = new RtRetrieveReader(rndRepository, CLOCK, FINESTRA_TEMPORALE);
 
-            List<Object[]> results = new ArrayList<>();
-            results.add(new Object[]{1L, TAX_CODE_1, IUV_1, IUR_1, null, null});
+            List<RendicontazioneDaRecuperare> results = new ArrayList<>();
+            results.add(new RendicontazioneDaRecuperare(1L, TAX_CODE_1, IUV_1, IUR_1, null, null));
             when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
                     .thenReturn(results);
 
@@ -180,9 +163,9 @@ class RtRetrieveReaderTest {
         void shouldReturnItemsInOrderAndNullWhenExhausted() {
             RtRetrieveReader reader = new RtRetrieveReader(rndRepository, CLOCK, FINESTRA_TEMPORALE);
 
-            List<Object[]> results = new ArrayList<>();
-            results.add(new Object[]{1L, TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A});
-            results.add(new Object[]{2L, TAX_CODE_2, IUV_2, IUR_2, ID_PENDENZA_2, ID_A2A});
+            List<RendicontazioneDaRecuperare> results = new ArrayList<>();
+            results.add(new RendicontazioneDaRecuperare(1L, TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A));
+            results.add(new RendicontazioneDaRecuperare(2L, TAX_CODE_2, IUV_2, IUR_2, ID_PENDENZA_2, ID_A2A));
             when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
                     .thenReturn(results);
 
@@ -214,25 +197,6 @@ class RtRetrieveReaderTest {
 
             RtRetrieveContext result = reader.read();
             assertNull(result);
-        }
-    }
-
-    @Nested
-    @DisplayName("convertToLong")
-    class ConvertToLongTest {
-
-        @Test
-        @DisplayName("should throw IllegalArgumentException for unsupported types")
-        void shouldThrowForUnsupportedTypes() {
-            RtRetrieveReader reader = new RtRetrieveReader(rndRepository, CLOCK, FINESTRA_TEMPORALE);
-
-            // Create a result with an Integer (unsupported)
-            List<Object[]> results = new ArrayList<>();
-            results.add(new Object[]{Integer.valueOf(1), TAX_CODE_1, IUV_1, IUR_1, ID_PENDENZA_1, ID_A2A});
-            when(rndRepository.findRendicontazioneWithNoPagamento(any(LocalDateTime.class)))
-                    .thenReturn(results);
-
-            assertThrows(IllegalArgumentException.class, reader::initToBeRetrieve);
         }
     }
 }

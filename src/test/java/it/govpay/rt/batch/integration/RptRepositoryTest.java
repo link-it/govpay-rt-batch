@@ -12,6 +12,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.test.context.ActiveProfiles;
 
 import it.govpay.common.entity.ApplicazioneEntity;
+import it.govpay.rt.batch.dto.RiferimentoPendenza;
 import it.govpay.rt.batch.entity.Rpt;
 import it.govpay.rt.batch.entity.Versamento;
 import it.govpay.rt.batch.repository.RptRepository;
@@ -44,11 +45,9 @@ class RptRepositoryTest {
         entityManager.flush();
         entityManager.clear();
 
-        List<Object[]> righe = rptRepository.findRiferimentoPendenza(COD_DOMINIO, IUV, IUR);
+        List<RiferimentoPendenza> righe = rptRepository.findRiferimentoPendenza(COD_DOMINIO, IUV, IUR);
 
-        assertEquals(1, righe.size());
-        assertEquals("PENDENZA-1", righe.get(0)[0]);
-        assertEquals(COD_APPLICAZIONE, righe.get(0)[1]);
+        assertEquals(List.of(new RiferimentoPendenza("PENDENZA-1", COD_APPLICAZIONE)), righe);
     }
 
     @Test
@@ -59,10 +58,10 @@ class RptRepositoryTest {
         entityManager.flush();
         entityManager.clear();
 
-        List<Object[]> righe = rptRepository.findRiferimentoPendenza(COD_DOMINIO, IUV, IUR);
+        List<RiferimentoPendenza> righe = rptRepository.findRiferimentoPendenza(COD_DOMINIO, IUV, IUR);
 
         assertEquals(1, righe.size(), "la tripla e' la chiave di unique_rpt_id_transazione");
-        assertEquals("PENDENZA-CERCATA", righe.get(0)[0]);
+        assertEquals("PENDENZA-CERCATA", righe.getFirst().idPendenza());
     }
 
     @Test
@@ -97,9 +96,9 @@ class RptRepositoryTest {
         if (applicazione == null) {
             applicazione = ApplicazioneEntity.builder()
                     .codApplicazione(COD_APPLICAZIONE)
-                    .autoIuv(false)
+                    .autoIuv(Boolean.FALSE)
                     .firmaRicevuta("0")
-                    .trusted(false)
+                    .trusted(Boolean.FALSE)
                     .idUtenza(1L)
                     .build();
             entityManager.persist(applicazione);

@@ -1,4 +1,26 @@
+2026-12-16  Giuliano Pintori <pintori@link.it>
+
+	* [Release] Avanzata la versione del progetto da 2.0.4-SNAPSHOT a 2.0.4
+	(pom.xml, ChangeLog, RELEASE_NOTES.md).
+
+2026-12-15  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] Le query findRiferimentoPendenza e
+	findRendicontazioneWithNoPagamento restituiscono i record
+	RiferimentoPendenza e RendicontazioneDaRecuperare al posto di righe
+	Object[]: PendenzaResolver e RtRetrieveReader leggono i campi per nome,
+	senza indici costanti ne' cast (fb-contrib:CLI_CONSTANT_LIST_INDEX).
+	Tolto convertToLong di RtRetrieveReader, non piu' necessario: l'id
+	arriva gia' come Long.
+
+	* [Sonar] Test: Boolean.TRUE/FALSE per i campi Boolean delle entita'
+	(fb-contrib:NAB_NEEDLESS_BOOLEAN_CONSTANT_CONVERSION) e charset esplicito
+	in String.getBytes (fb-contrib:MDM_STRING_BYTES_ENCODING).
+
 2026-12-14  Giuliano Pintori <pintori@link.it>
+
+	* [Release] Avanzata la versione del progetto da 2.0.3 a 2.0.4-SNAPSHOT per
+	lo sviluppo successivo al rilascio della 2.0.3.
 
 	* [Release] Avanzata la versione del progetto da 2.0.3-SNAPSHOT a 2.0.3
 	(pom.xml, ChangeLog, RELEASE_NOTES.md).

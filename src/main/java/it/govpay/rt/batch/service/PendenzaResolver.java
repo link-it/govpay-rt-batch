@@ -1,6 +1,5 @@
 package it.govpay.rt.batch.service;
 
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -37,13 +36,13 @@ public class PendenzaResolver {
         if (codDominio == null || iuv == null || iur == null) {
             return Optional.empty();
         }
-        List<Object[]> righe = rptRepository.findRiferimentoPendenza(codDominio, iuv, iur);
-        if (righe.isEmpty()) {
+        Optional<RiferimentoPendenza> riferimento = rptRepository.findRiferimentoPendenza(codDominio, iuv, iur)
+                .stream()
+                .findFirst();
+        if (riferimento.isEmpty()) {
             log.debug("Nessuna RPT per codDominio {}, iuv {} e ccp {}: evento GDE senza idPendenza",
                     codDominio, iuv, iur);
-            return Optional.empty();
         }
-        Object[] riga = righe.get(0);
-        return Optional.of(new RiferimentoPendenza((String) riga[0], (String) riga[1]));
+        return riferimento;
     }
 }
