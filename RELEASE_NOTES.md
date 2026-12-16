@@ -1,5 +1,16 @@
 # Release Notes
 
+## 2.0.4 — 2026-12-16
+
+Release di manutenzione per **GovPay 3.10**: pulizia del codice segnalata dall'analisi statica (regole fb-contrib). Nessuna modifica di comportamento.
+
+### Qualità del codice (Sonar)
+- Le query `findRiferimentoPendenza` (`RptRepository`) e `findRendicontazioneWithNoPagamento` (`RendicontazioniRepository`) restituiscono i record `RiferimentoPendenza` e `RendicontazioneDaRecuperare` al posto di righe `Object[]`: `PendenzaResolver` e `RtRetrieveReader` leggono i campi per nome, senza indici costanti né cast (fb-contrib:CLI_CONSTANT_LIST_INDEX). Tolto `convertToLong` di `RtRetrieveReader`, non più necessario.
+- Test: `Boolean.TRUE`/`Boolean.FALSE` per i campi `Boolean` delle entità e charset esplicito in `String.getBytes`.
+
+### Compatibilità
+- Nessun cambiamento: Java 21, `govpay-bom` 2.0.6 e `govpay-common` 2.0.5 come nella 2.0.3. Configurazione, database e immagine Docker invariati.
+
 ## 2.0.3 — 2026-12-14
 
 Release di manutenzione per **GovPay 3.10**: pipeline di build più leggibile in caso di errore e pulizia dei test segnalata da Sonar. Nessuna modifica al codice dell'applicazione né al suo comportamento.
