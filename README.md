@@ -176,10 +176,10 @@ I driver JDBC **non sono inclusi** nel fat jar e vanno forniti a runtime. Creare
 
 | Database   | Driver |
 |------------|--------|
-| PostgreSQL | [postgresql-42.7.14.jar](https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar) |
+| PostgreSQL | [postgresql-42.7.15.jar](https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar) |
 | MySQL      | [mysql-connector-j-26.10.0.jar](https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar) |
-| Oracle     | [ojdbc11-23.26.3.0.0.jar](https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.26.3.0.0/ojdbc11-23.26.3.0.0.jar) |
-| SQL Server | [mssql-jdbc-13.6.1.jre11.jar](https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/13.6.1.jre11/mssql-jdbc-13.6.1.jre11.jar) |
+| Oracle     | [ojdbc11-23.26.4.0.0.jar](https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.26.4.0.0/ojdbc11-23.26.4.0.0.jar) |
+| SQL Server | [mssql-jdbc-13.6.3.jre11.jar](https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/13.6.3.jre11/mssql-jdbc-13.6.3.jre11.jar) |
 | H2         | [h2-2.5.252.jar](https://repo1.maven.org/maven2/com/h2database/h2/2.5.252/h2-2.5.252.jar) |
 
 ### Schema Spring Batch
@@ -206,7 +206,7 @@ Modalità di esecuzione:
 | Modalità | Come si attiva | Comportamento |
 |----------|----------------|---------------|
 | Scheduler interno | default (nessun profilo) | Il processo resta attivo, esegue `rtRetrieveJob` ogni `scheduler.rtRetrieveJob.fixedDelayString` ms ed espone API REST e actuator |
-| Esecuzione singola | `--spring.profiles.active=cron` | Esegue `rtRetrieveJob` una volta e termina: la pianificazione è affidata a un cron esterno. L'exit code è `0` anche se il job fallisce o è già in esecuzione su un altro nodo, `1` solo se non si riesce a superare un'esecuzione bloccata: l'esito va letto nei log |
+| Esecuzione singola | `--spring.profiles.active=cron` | Esegue `rtRetrieveJob` una volta e termina: la pianificazione è affidata a un cron esterno. L'exit code è `0` se il job termina con stato `COMPLETED` o se non parte perché è già in esecuzione (su un altro nodo o sullo stesso), `1` se il job termina con un altro stato (per esempio `FAILED`), se non si riesce ad avviarlo o se non si riesce a superare un'esecuzione bloccata |
 
 ```bash
 java -Dloader.path=./jdbc-drivers \
@@ -243,7 +243,7 @@ JAVA_OPTS="-Dspring.datasource.jndi-name=java:comp/env/jdbc/govpay \
 
 ## Esecuzione con Docker
 
-L'immagine è pubblicata su Docker Hub come [linkitaly/govpay-rt-batch](https://hub.docker.com/r/linkitaly/govpay-rt-batch) (release) e `linkitaly/govpay-rt-batch-dev` (sviluppo, a ogni push su `main`). Con lo scheduler interno il servizio risponde sulla porta `10001`, quella attesa da govpay-console-api; i driver JDBC si montano in `/opt/jdbc-drivers`.
+L'immagine è pubblicata su Docker Hub come [linkitaly/govpay-rt-batch](https://hub.docker.com/r/linkitaly/govpay-rt-batch) (release) e `linkitaly/govpay-rt-batch-dev` (sviluppo, a ogni push su `main` e sui rami di linea). Con lo scheduler interno il servizio risponde sulla porta `10001`, quella attesa da govpay-console-api; i driver JDBC si montano in `/opt/jdbc-drivers`.
 
 ```bash
 docker run -d --name govpay-rt-batch -p 10001:10001 \
